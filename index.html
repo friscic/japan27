@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Japan 2027 · Trip Planner</title>
+  <meta name="description" content="Japan 2027 trip planner: 15-day itinerary, hotel access, sightseeing, vegetarian food, coffee and shopping guide, and budget across 10 cities.">
+  <meta name="theme-color" content="#0d1020">
+  <meta property="og:title" content="Japan 2027 · Trip Planner">
+  <meta property="og:description" content="15 days, 10 cities: itinerary, sights, food and budget.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23e63946'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="hero" id="top">
+    <div class="hero__sun" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="hero__kicker"><span lang="ja">日本</span> · Feb 5–19, 2027</p>
+      <h1 class="hero__title">Japan <span>2027</span></h1>
+      <p class="hero__sub">15 days · 10 cities · Tokyo to Nagasaki and back</p>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <div class="tabs__inner" role="tablist" id="tablist"></div>
+  </nav>
+
+  <main id="main" class="main" tabindex="-1">
+    <noscript><p class="notice">This page needs JavaScript to render the trip data.</p></noscript>
+    <div id="view" aria-live="polite"></div>
+  </main>
+
+  <footer class="footer">
+    <p>Snapshot of the <a id="source-link" href="#" target="_blank" rel="noopener">JAPAN_27 Google Sheet</a>.</p>
+    <a class="footer__top" href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="data/sheets.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
