@@ -3,6 +3,8 @@
 
 Display text comes from the per-tab CSV export (keeps number/currency formatting);
 link targets come from HYPERLINK() formulas in the XLSX export, which CSV drops.
+Entry rows on photo tabs get a Wikipedia lead image (with Commons credit/license):
+sights search by their own name, food/shop spots fall back to their district or city.
 Standard library only: run with `python3 scripts/sync_sheet.py`.
 """
 import csv
@@ -10,6 +12,7 @@ import io
 import json
 import re
 import sys
+import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -17,14 +20,21 @@ import zipfile
 from pathlib import Path
 
 SHEET_ID = "13_P8v-LiDDW74Y5mmXi3wHgAF-IKHA7rkPqMQJixJGk"
-# (display name, gid, name inside the XLSX workbook). Hidden tabs are skipped on purpose.
+# (display name, gid, name inside the XLSX workbook, photo mode). Hidden tabs are skipped on purpose.
+# Photo mode: "sight" = search each entry's own name, "area" = search the row's district/city.
 TABS = [
-    ("Trip", "531500236", "TRIP"),
-    ("Route", "47034765", "Route"),
-    ("See", "1528842719", "See"),
-    ("Food & Shop", "55862419", "Foodn Buy"),
-    ("Budget", "37672109", "€"),
+    ("Trip", "531500236", "TRIP", None),
+    ("Route", "47034765", "Route", None),
+    ("See", "1528842719", "See", "sight"),
+    ("Food & Shop", "55862419", "Foodn Buy", "area"),
+    ("Budget", "37672109", "€", None),
 ]
+WIKI_API = "https://en.wikipedia.org/w/api.php"
+# Wikimedia asks API clients to identify themselves with a contact.
+USER_AGENT = "japan27-sync/1.0 (https://github.com/friscic/japan27)"
+# Search terms for sights whose own name reliably hits the wrong article.
+SIGHT_SEARCH_OVERRIDES = {"Godzilla": "Golden Gai", "Nagoya Castle": "Nagoya Castle Honmaru Palace"}
+PHOTO_EXT = (".jpg", ".jpeg", ".webp")
 BASE = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/export"
 # A .js file (not .json) so index.html works when opened directly from disk, too.
 OUT = Path(__file__).resolve().parent.parent / "data" / "sheets.js"
@@ -37,7 +47,7 @@ REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
 
 
 def fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "japan27-sync"})
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.read()
 
@@ -106,10 +116,94 @@ def trim(rows: list[list[str]]) -> list[list[str]]:
     return [row[:width] + [""] * (width - len(row)) for row in rows]
 
 
+def strip_html(text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", text or "")).strip()
+
+
+def wiki_get(params: dict) -> dict:
+    query = urllib.parse.urlencode({**params, "format": "json", "formatversion": "2"})
+    return json.loads(fetch(f"{WIKI_API}?{query}"))
+
+
+_image_cache: dict[tuple, dict | None] = {}
+
+
+def words(text: str) -> set[str]:
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    return {w for w in re.split(r"[^a-z0-9]+", plain) if len(w) >= 4}
+
+
+def find_image(query: str, must_share: frozenset = frozenset()) -> dict | None:
+    """Lead photo of the best Wikipedia hit for `query`, or None.
+
+    If `must_share` is given, the article title must contain one of those words, which
+    stops generic matches like "Economy of Japan" for a specific building."""
+    key = (query, must_share)
+    if key in _image_cache:
+        return _image_cache[key]
+    result = None
+    try:
+        pages = wiki_get({
+            "action": "query", "generator": "search", "gsrsearch": query, "gsrlimit": "5",
+            "prop": "pageimages", "piprop": "thumbnail|name", "pithumbsize": "640",
+        }).get("query", {}).get("pages", [])
+        pages = sorted(pages, key=lambda p: p.get("index", 99))
+        page = next((p for p in pages
+                     if p.get("thumbnail") and p.get("pageimage", "").lower().endswith(PHOTO_EXT)
+                     and (not must_share or must_share & words(p["title"]))), None)
+        if page:
+            info = wiki_get({
+                "action": "query", "titles": f"File:{page['pageimage']}",
+                "prop": "imageinfo", "iiprop": "extmetadata|url",
+            })["query"]["pages"][0].get("imageinfo", [{}])[0]
+            meta = info.get("extmetadata", {})
+            thumb = page["thumbnail"]
+            result = {
+                "src": thumb["source"].split("?", 1)[0], "w": thumb.get("width"), "h": thumb.get("height"),
+                "page": page["title"],
+                "file": info.get("descriptionurl", ""),
+                "artist": strip_html(meta.get("Artist", {}).get("value", ""))[:80],
+                "license": strip_html(meta.get("LicenseShortName", {}).get("value", "")),
+            }
+    except (OSError, ValueError, KeyError, IndexError) as exc:
+        # A missing photo shouldn't break the sync; report it so it can be fixed.
+        print(f"  ! image lookup failed for {query!r}: {exc}", file=sys.stderr)
+    _image_cache[key] = result
+    return result
+
+
+def photo_for(mode: str, row: list[str]) -> dict | None:
+    first = row[0].split("\n")[0]
+    if mode == "area":
+        district = re.search(r"\(([^)]+)\)", first)
+        return find_image(f"{district.group(1)} {first.split(' (')[0]}" if district else first)
+    if mode != "sight":
+        return None
+    city = re.sub(r"^Stop\s+\d+\s*·\s*", "", first)
+    name = re.sub(r"^📍\s*", "", row[1])
+    city_words = words(city)
+    # "Peace Memorial Park & Dome" -> try each named part, then the city as a fallback.
+    for part in re.split(r"\s*(?:&|,)\s*", name):
+        part = re.sub(r"\([^)]*\)", "", part).strip()
+        part = SIGHT_SEARCH_OVERRIDES.get(part, part)
+        significant = frozenset(words(part) - city_words)
+        if not significant:
+            continue
+        image = find_image(f"{part} {city}", significant)
+        if image:
+            return image
+    return find_image(city)
+
+
+def is_entry_row(row: list[dict]) -> bool:
+    # Data rows on photo tabs: a stop/city label plus a linked place in the second column.
+    return len(row) > 1 and bool(row[0]["v"]) and "href" in row[1]
+
+
 def main() -> int:
     links = extract_hyperlinks(fetch(f"{BASE}?format=xlsx"))
     tabs = []
-    for title, gid, xlsx_name in TABS:
+    for title, gid, xlsx_name, photo_mode in TABS:
         text = fetch(f"{BASE}?format=csv&gid={gid}").decode("utf-8")
         rows = trim(list(csv.reader(io.StringIO(text))))
         sheet_links = links.get(xlsx_name, {})
@@ -118,8 +212,15 @@ def main() -> int:
              for c, v in enumerate(row)]
             for r, row in enumerate(rows)
         ]
+        photos = 0
+        if photo_mode:
+            for row, raw in zip(cells, rows):
+                image = photo_for(photo_mode, raw) if is_entry_row(row) else None
+                if image:
+                    row[1]["img"] = image
+                    photos += 1
         tabs.append({"title": title, "gid": gid, "rows": cells})
-        print(f"{title}: {len(rows)} rows, {len(sheet_links)} links")
+        print(f"{title}: {len(rows)} rows, {len(sheet_links)} links, {photos} photos")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps({"sheetId": SHEET_ID, "tabs": tabs}, ensure_ascii=False, indent=1)
     OUT.write_text(f"// Generated by scripts/sync_sheet.py - do not edit by hand.\nwindow.SHEET_DATA = {payload};\n")

@@ -170,6 +170,21 @@
 
   /* ---------- block rendering ---------- */
 
+  function renderPhoto(img, groupIdx) {
+    if (!img || !/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(img.src)) return null;
+    const credit = [img.artist, img.license].filter(Boolean).join(" · ") || "Wikimedia Commons";
+    return el("figure", { class: "card__photo" }, [
+      el("img", {
+        src: img.src, alt: img.page, width: img.w, height: img.h, decoding: "async",
+        loading: groupIdx === 0 ? "eager" : "lazy",
+        onerror: (e) => e.currentTarget.closest("figure").remove(),
+      }),
+      el("figcaption", {}, img.file
+        ? el("a", { href: img.file, target: "_blank", rel: "noopener", title: `Photo: ${img.page}`, text: `📷 ${credit}` })
+        : `📷 ${credit}`),
+    ]);
+  }
+
   function renderChips(block) {
     return el("div", { class: "chips" }, block.cells.map((cell) => {
       const { icon, text } = splitEmoji(cell.v);
@@ -273,7 +288,8 @@
         el("div", { class: "cards" }, g.rows.map((row) => {
           const cat = row.map(cellCategory).find(Boolean) || "";
           const rest = row.slice(2, block.headers.length);
-          return el("article", { class: `card${cat ? ` card--${slug(cat)}` : ""}`, "data-cat": cat, "data-search": row.map((c) => c.v).join(" ").toLowerCase() }, [
+          return el("article", { class: `card${cat ? ` card--${slug(cat)}` : ""}${row[1].img ? " card--photo" : ""}`, "data-cat": cat, "data-search": row.map((c) => c.v).join(" ").toLowerCase() }, [
+            renderPhoto(row[1].img, idx),
             el("div", { class: "card__head" }, renderCell(row[1])),
             el("dl", { class: "card__body" }, rest.flatMap((cell, j) => cell.v ? [
               el("dt", { text: block.headers[j + 2] }),
