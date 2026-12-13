@@ -8,7 +8,7 @@ window.SHEET_DATA = {
    "rows": [
     [
      {
-      "v": "🇯🇵 JAPAN 2027 · TRIP ITINERARY"
+      "v": "🇯🇵 TRIP ITINERARY"
      },
      {
       "v": ""
@@ -81,7 +81,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-05\nVIE ✈️ Tokyo"
+      "v": "2027-02-05\nVIE ✈️ Tokyo",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/960px-Skyscrapers_of_Shinjuku_2009_January.jpg",
+       "w": 640,
+       "h": 341,
+       "page": "Tokyo",
+       "file": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg",
+       "artist": "Morio",
+       "license": "CC BY-SA 3.0"
+      }
      },
      {
       "v": "09:55 VIE\n14h 45m"
@@ -96,7 +105,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-06\nTokyo"
+      "v": "2027-02-06\nTokyo",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/960px-Skyscrapers_of_Shinjuku_2009_January.jpg",
+       "w": 640,
+       "h": 341,
+       "page": "Tokyo",
+       "file": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg",
+       "artist": "Morio",
+       "license": "CC BY-SA 3.0"
+      }
      },
      {
       "v": "08:40 Arr\nTokyo"
@@ -110,7 +128,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-07\nTokyo 🚆 Yokohama"
+      "v": "2027-02-07\nTokyo 🚆 Yokohama",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Minato_Mirai.jpg/960px-Minato_Mirai.jpg",
+       "w": 640,
+       "h": 360,
+       "page": "Yokohama",
+       "file": "https://commons.wikimedia.org/wiki/File:Minato_Mirai.jpg",
+       "artist": "Akonnchiroll",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "🚆 1.0 h\nTrain"
@@ -125,7 +152,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-08\nYokohama 🚆 Kyoto"
+      "v": "2027-02-08\nYokohama 🚆 Kyoto",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg/960px-Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg",
+       "w": 640,
+       "h": 423,
+       "page": "Kyoto",
+       "file": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg",
+       "artist": "Martin Falbisoner",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "🚆 3.0 h\nShinkansen"
@@ -140,7 +176,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-09\nKyoto"
+      "v": "2027-02-09\nKyoto",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg/960px-Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg",
+       "w": 640,
+       "h": 423,
+       "page": "Kyoto",
+       "file": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg",
+       "artist": "Martin Falbisoner",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "Sightseeing\n(Full Day)"
@@ -154,7 +199,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-10\nKyoto 🚆 Kobe"
+      "v": "2027-02-10\nKyoto 🚆 Kobe",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/20190901_Kobe_harbor-1.jpg/960px-20190901_Kobe_harbor-1.jpg",
+       "w": 640,
+       "h": 427,
+       "page": "Kobe",
+       "file": "https://commons.wikimedia.org/wiki/File:20190901_Kobe_harbor-1.jpg",
+       "artist": "Balon Greyjoy",
+       "license": "CC0"
+      }
      },
      {
       "v": "🚆 1.5 h\nTrain"
@@ -169,7 +223,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-11\nKobe 🚆 Fukuoka"
+      "v": "2027-02-11\nKobe 🚆 Fukuoka",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Fukuoka_Skyline_of_Seaside_Momochi.jpg/960px-Fukuoka_Skyline_of_Seaside_Momochi.jpg",
+       "w": 640,
+       "h": 480,
+       "page": "Fukuoka",
+       "file": "https://commons.wikimedia.org/wiki/File:Fukuoka_Skyline_of_Seaside_Momochi.jpg",
+       "artist": "Nryate",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "🚆 3.0 h\nShinkansen"
@@ -184,7 +247,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-12\nFukuoka 🚆 Nagasaki"
+      "v": "2027-02-12\nFukuoka 🚆 Nagasaki",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Nagasaki_City_View_from_Glover_Garden%2C_Nagasaki_2014.jpg/960px-Nagasaki_City_View_from_Glover_Garden%2C_Nagasaki_2014.jpg",
+       "w": 640,
+       "h": 427,
+       "page": "Nagasaki",
+       "file": "https://commons.wikimedia.org/wiki/File:Nagasaki_City_View_from_Glover_Garden,_Nagasaki_2014.jpg",
+       "artist": "Tomio344456",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "🚆 1.0 h\nShinkansen"
@@ -199,7 +271,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-13\nNagasaki 🚆 Hiroshima"
+      "v": "2027-02-13\nNagasaki 🚆 Hiroshima",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Atomic_Bomb_Dome_and_Motoyaso_River%2C_Hiroshima%2C_Northwest_view_20190417_1.jpg/960px-Atomic_Bomb_Dome_and_Motoyaso_River%2C_Hiroshima%2C_Northwest_view_20190417_1.jpg",
+       "w": 640,
+       "h": 411,
+       "page": "Hiroshima",
+       "file": "https://commons.wikimedia.org/wiki/File:Atomic_Bomb_Dome_and_Motoyaso_River,_Hiroshima,_Northwest_view_20190417_1.jpg",
+       "artist": "DXR",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "🚆 3.0 h\nShinkansen"
@@ -214,7 +295,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-14\nHiroshima 🚆 Osaka"
+      "v": "2027-02-14\nHiroshima 🚆 Osaka",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Osaka_Castle_03bs3200.jpg/960px-Osaka_Castle_03bs3200.jpg",
+       "w": 640,
+       "h": 427,
+       "page": "Osaka",
+       "file": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg",
+       "artist": "663highland",
+       "license": "CC BY 2.5"
+      }
      },
      {
       "v": "🚆 2.5 h\nShinkansen"
@@ -229,7 +319,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-15\nOsaka"
+      "v": "2027-02-15\nOsaka",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Osaka_Castle_03bs3200.jpg/960px-Osaka_Castle_03bs3200.jpg",
+       "w": 640,
+       "h": 427,
+       "page": "Osaka",
+       "file": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg",
+       "artist": "663highland",
+       "license": "CC BY 2.5"
+      }
      },
      {
       "v": "Sightseeing\n(Full Day)"
@@ -243,7 +342,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-16\nOsaka 🚆 Nagoya"
+      "v": "2027-02-16\nOsaka 🚆 Nagoya",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Nagoya_Station_-_View_from_the_Main_Building_in_Nagoya_Campus_of_Aichi_University_2022-6-29.jpg/960px-Nagoya_Station_-_View_from_the_Main_Building_in_Nagoya_Campus_of_Aichi_University_2022-6-29.jpg",
+       "w": 640,
+       "h": 480,
+       "page": "Nagoya",
+       "file": "https://commons.wikimedia.org/wiki/File:Nagoya_Station_-_View_from_the_Main_Building_in_Nagoya_Campus_of_Aichi_University_2022-6-29.jpg",
+       "artist": "ウィキ太郎(WikiTaro)",
+       "license": "Public domain"
+      }
      },
      {
       "v": "🚆 2.0 h\nShinkansen"
@@ -258,7 +366,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-17\nNagoya 🚆 Tokyo"
+      "v": "2027-02-17\nNagoya 🚆 Tokyo",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/960px-Skyscrapers_of_Shinjuku_2009_January.jpg",
+       "w": 640,
+       "h": 341,
+       "page": "Tokyo",
+       "file": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg",
+       "artist": "Morio",
+       "license": "CC BY-SA 3.0"
+      }
      },
      {
       "v": "🚆 2.5 h\nShinkansen"
@@ -273,7 +390,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-18\nTokyo"
+      "v": "2027-02-18\nTokyo",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/960px-Skyscrapers_of_Shinjuku_2009_January.jpg",
+       "w": 640,
+       "h": 341,
+       "page": "Tokyo",
+       "file": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg",
+       "artist": "Morio",
+       "license": "CC BY-SA 3.0"
+      }
      },
      {
       "v": "22:25 Dep\nFlight NRT/HND"
@@ -287,7 +413,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "2027-02-19\nVIE (Home)"
+      "v": "2027-02-19\nVIE (Home)",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Palais_Schwarzenberg_Wien_Sept_2020_1.jpg/960px-Palais_Schwarzenberg_Wien_Sept_2020_1.jpg",
+       "w": 640,
+       "h": 426,
+       "page": "Vienna",
+       "file": "https://commons.wikimedia.org/wiki/File:Palais_Schwarzenberg_Wien_Sept_2020_1.jpg",
+       "artist": "Kasa Fue",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "08:20 Arr\nVIE Flight"
@@ -357,7 +492,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "Tokyo"
+      "v": "Tokyo",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/960px-Skyscrapers_of_Shinjuku_2009_January.jpg",
+       "w": 640,
+       "h": 341,
+       "page": "Tokyo",
+       "file": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg",
+       "artist": "Morio",
+       "license": "CC BY-SA 3.0"
+      }
      },
      {
       "v": "~14.3M"
@@ -371,7 +515,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "Yokohama"
+      "v": "Yokohama",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Minato_Mirai.jpg/960px-Minato_Mirai.jpg",
+       "w": 640,
+       "h": 360,
+       "page": "Yokohama",
+       "file": "https://commons.wikimedia.org/wiki/File:Minato_Mirai.jpg",
+       "artist": "Akonnchiroll",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "~3.75M – 3.96M"
@@ -385,7 +538,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "Kyoto"
+      "v": "Kyoto",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg/960px-Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg",
+       "w": 640,
+       "h": 423,
+       "page": "Kyoto",
+       "file": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg",
+       "artist": "Martin Falbisoner",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "~1.43M – 1.53M"
@@ -399,7 +561,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "Kobe"
+      "v": "Kobe",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/20190901_Kobe_harbor-1.jpg/960px-20190901_Kobe_harbor-1.jpg",
+       "w": 640,
+       "h": 427,
+       "page": "Kobe",
+       "file": "https://commons.wikimedia.org/wiki/File:20190901_Kobe_harbor-1.jpg",
+       "artist": "Balon Greyjoy",
+       "license": "CC0"
+      }
      },
      {
       "v": "~1.50M – 1.63M"
@@ -413,7 +584,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "Fukuoka"
+      "v": "Fukuoka",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Fukuoka_Skyline_of_Seaside_Momochi.jpg/960px-Fukuoka_Skyline_of_Seaside_Momochi.jpg",
+       "w": 640,
+       "h": 480,
+       "page": "Fukuoka",
+       "file": "https://commons.wikimedia.org/wiki/File:Fukuoka_Skyline_of_Seaside_Momochi.jpg",
+       "artist": "Nryate",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "~1.66M – 1.78M"
@@ -427,7 +607,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "Nagasaki"
+      "v": "Nagasaki",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Nagasaki_City_View_from_Glover_Garden%2C_Nagasaki_2014.jpg/960px-Nagasaki_City_View_from_Glover_Garden%2C_Nagasaki_2014.jpg",
+       "w": 640,
+       "h": 427,
+       "page": "Nagasaki",
+       "file": "https://commons.wikimedia.org/wiki/File:Nagasaki_City_View_from_Glover_Garden,_Nagasaki_2014.jpg",
+       "artist": "Tomio344456",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "~400K"
@@ -441,7 +630,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "Hiroshima"
+      "v": "Hiroshima",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Atomic_Bomb_Dome_and_Motoyaso_River%2C_Hiroshima%2C_Northwest_view_20190417_1.jpg/960px-Atomic_Bomb_Dome_and_Motoyaso_River%2C_Hiroshima%2C_Northwest_view_20190417_1.jpg",
+       "w": 640,
+       "h": 411,
+       "page": "Hiroshima",
+       "file": "https://commons.wikimedia.org/wiki/File:Atomic_Bomb_Dome_and_Motoyaso_River,_Hiroshima,_Northwest_view_20190417_1.jpg",
+       "artist": "DXR",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "~1.17M – 1.45M"
@@ -455,7 +653,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "Osaka"
+      "v": "Osaka",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Osaka_Castle_03bs3200.jpg/960px-Osaka_Castle_03bs3200.jpg",
+       "w": 640,
+       "h": 427,
+       "page": "Osaka",
+       "file": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg",
+       "artist": "663highland",
+       "license": "CC BY 2.5"
+      }
      },
      {
       "v": "~2.81M – 2.83M"
@@ -469,7 +676,16 @@ window.SHEET_DATA = {
     ],
     [
      {
-      "v": "Nagoya"
+      "v": "Nagoya",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Nagoya_Station_-_View_from_the_Main_Building_in_Nagoya_Campus_of_Aichi_University_2022-6-29.jpg/960px-Nagoya_Station_-_View_from_the_Main_Building_in_Nagoya_Campus_of_Aichi_University_2022-6-29.jpg",
+       "w": 640,
+       "h": 480,
+       "page": "Nagoya",
+       "file": "https://commons.wikimedia.org/wiki/File:Nagoya_Station_-_View_from_the_Main_Building_in_Nagoya_Campus_of_Aichi_University_2022-6-29.jpg",
+       "artist": "ウィキ太郎(WikiTaro)",
+       "license": "Public domain"
+      }
      },
      {
       "v": "~2.35M – 2.43M"
@@ -532,7 +748,16 @@ window.SHEET_DATA = {
     [
      {
       "v": "Tokyo (Shibuya)\nAPA Hotel Shibuya Dogenzaka Ue",
-      "href": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Shibuya%20Dogenzaka%20Ue%20Tokyo%20Japan"
+      "href": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Shibuya%20Dogenzaka%20Ue%20Tokyo%20Japan",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Shibuya_skyline_from_Tokyu_Plaza_in_Omotesando%2C_Harajuku%2C_Tokyo%2C_2024_May.jpg/960px-Shibuya_skyline_from_Tokyu_Plaza_in_Omotesando%2C_Harajuku%2C_Tokyo%2C_2024_May.jpg",
+       "w": 640,
+       "h": 427,
+       "page": "Shibuya",
+       "file": "https://commons.wikimedia.org/wiki/File:Shibuya_skyline_from_Tokyu_Plaza_in_Omotesando,_Harajuku,_Tokyo,_2024_May.jpg",
+       "artist": "Ximonic (Simo Räsänen)",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "Direct Walk\nShibuya Station"
@@ -547,7 +772,16 @@ window.SHEET_DATA = {
     [
      {
       "v": "Yokohama\nYokohama Sakuragicho Washington Hotel",
-      "href": "https://www.google.com/maps/search/?api=1&query=Yokohama%20Sakuragicho%20Washington%20Hotel%20Yokohama%20Japan"
+      "href": "https://www.google.com/maps/search/?api=1&query=Yokohama%20Sakuragicho%20Washington%20Hotel%20Yokohama%20Japan",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Minato_Mirai.jpg/960px-Minato_Mirai.jpg",
+       "w": 640,
+       "h": 360,
+       "page": "Yokohama",
+       "file": "https://commons.wikimedia.org/wiki/File:Minato_Mirai.jpg",
+       "artist": "Akonnchiroll",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "Direct Walk\nJR Sakuragichō"
@@ -562,7 +796,16 @@ window.SHEET_DATA = {
     [
      {
       "v": "Kyoto\nKyoto Central Inn",
-      "href": "https://www.google.com/maps/search/?api=1&query=Kyoto%20Central%20Inn%20Kyoto%20Japan"
+      "href": "https://www.google.com/maps/search/?api=1&query=Kyoto%20Central%20Inn%20Kyoto%20Japan",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg/960px-Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg",
+       "w": 640,
+       "h": 423,
+       "page": "Kyoto",
+       "file": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg",
+       "artist": "Martin Falbisoner",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "Direct Walk\nHankyu Kawaramachi"
@@ -577,7 +820,16 @@ window.SHEET_DATA = {
     [
      {
       "v": "Kobe\nRemm Plus Kobe Sannomiya\nレムプラス神戸三宮",
-      "href": "https://www.google.com/maps/search/?api=1&query=Remm%20Plus%20Kobe%20Sannomiya%20Kobe%20Japan"
+      "href": "https://www.google.com/maps/search/?api=1&query=Remm%20Plus%20Kobe%20Sannomiya%20Kobe%20Japan",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/20190901_Kobe_harbor-1.jpg/960px-20190901_Kobe_harbor-1.jpg",
+       "w": 640,
+       "h": 427,
+       "page": "Kobe",
+       "file": "https://commons.wikimedia.org/wiki/File:20190901_Kobe_harbor-1.jpg",
+       "artist": "Balon Greyjoy",
+       "license": "CC0"
+      }
      },
      {
       "v": "Direct Walk\nHankyu / JR Sannomiya"
@@ -592,7 +844,16 @@ window.SHEET_DATA = {
     [
      {
       "v": "Osaka (Namba)\nCaption by Hyatt Namba Osaka\nキャプション by Hyatt",
-      "href": "https://www.google.com/maps/search/?api=1&query=Caption%20by%20Hyatt%20Namba%20Osaka%20Japan"
+      "href": "https://www.google.com/maps/search/?api=1&query=Caption%20by%20Hyatt%20Namba%20Osaka%20Japan",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Namba_Station.JPG/960px-Namba_Station.JPG",
+       "w": 640,
+       "h": 480,
+       "page": "Namba",
+       "file": "https://commons.wikimedia.org/wiki/File:Namba_Station.JPG",
+       "artist": "Own work",
+       "license": "CC BY-SA 3.0"
+      }
      },
      {
       "v": "Direct Walk\nNankai / Metro Namba"
@@ -607,7 +868,16 @@ window.SHEET_DATA = {
     [
      {
       "v": "Nagoya\nNagoya JR Gate Tower Hotel",
-      "href": "https://www.google.com/maps/search/?api=1&query=Nagoya%20JR%20Gate%20Tower%20Hotel%20Nagoya%20Japan"
+      "href": "https://www.google.com/maps/search/?api=1&query=Nagoya%20JR%20Gate%20Tower%20Hotel%20Nagoya%20Japan",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Nagoya_Station_-_View_from_the_Main_Building_in_Nagoya_Campus_of_Aichi_University_2022-6-29.jpg/960px-Nagoya_Station_-_View_from_the_Main_Building_in_Nagoya_Campus_of_Aichi_University_2022-6-29.jpg",
+       "w": 640,
+       "h": 480,
+       "page": "Nagoya",
+       "file": "https://commons.wikimedia.org/wiki/File:Nagoya_Station_-_View_from_the_Main_Building_in_Nagoya_Campus_of_Aichi_University_2022-6-29.jpg",
+       "artist": "ウィキ太郎(WikiTaro)",
+       "license": "Public domain"
+      }
      },
      {
       "v": "Direct Walk\nNagoya Station (JR)"
@@ -622,7 +892,16 @@ window.SHEET_DATA = {
     [
      {
       "v": "Tokyo (Shinjuku)\nAPA Hotel Shinjuku Kabukicho Chuo",
-      "href": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Shinjuku%20Kabukicho%20Chuo%20Tokyo%20Japan"
+      "href": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Shinjuku%20Kabukicho%20Chuo%20Tokyo%20Japan",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/960px-Skyscrapers_of_Shinjuku_2009_January.jpg",
+       "w": 640,
+       "h": 341,
+       "page": "Shinjuku",
+       "file": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg",
+       "artist": "Morio",
+       "license": "CC BY-SA 3.0"
+      }
      },
      {
       "v": "Direct Walk\nShinjuku Stn (East Exit)"
@@ -637,7 +916,16 @@ window.SHEET_DATA = {
     [
      {
       "v": "Fukuoka\nQuintessa Hotel Fukuoka Tenjin",
-      "href": "https://www.google.com/maps/search/?api=1&query=Quintessa%20Hotel%20Fukuoka%20Tenjin%20Comic%26Books%20Fukuoka%20Japan"
+      "href": "https://www.google.com/maps/search/?api=1&query=Quintessa%20Hotel%20Fukuoka%20Tenjin%20Comic%26Books%20Fukuoka%20Japan",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Fukuoka_Skyline_of_Seaside_Momochi.jpg/960px-Fukuoka_Skyline_of_Seaside_Momochi.jpg",
+       "w": 640,
+       "h": 480,
+       "page": "Fukuoka",
+       "file": "https://commons.wikimedia.org/wiki/File:Fukuoka_Skyline_of_Seaside_Momochi.jpg",
+       "artist": "Nryate",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "Short Transit\nKuko Subway Line"
@@ -652,7 +940,16 @@ window.SHEET_DATA = {
     [
      {
       "v": "Nagasaki\nHotel Forza Nagasaki",
-      "href": "https://www.google.com/maps/search/?api=1&query=Hotel%20Forza%20Nagasaki%20Nagasaki%20Japan"
+      "href": "https://www.google.com/maps/search/?api=1&query=Hotel%20Forza%20Nagasaki%20Nagasaki%20Japan",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Nagasaki_City_View_from_Glover_Garden%2C_Nagasaki_2014.jpg/960px-Nagasaki_City_View_from_Glover_Garden%2C_Nagasaki_2014.jpg",
+       "w": 640,
+       "h": 427,
+       "page": "Nagasaki",
+       "file": "https://commons.wikimedia.org/wiki/File:Nagasaki_City_View_from_Glover_Garden,_Nagasaki_2014.jpg",
+       "artist": "Tomio344456",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "Short Transit\nTram Line 1 (Kanko-dori)"
@@ -667,7 +964,16 @@ window.SHEET_DATA = {
     [
      {
       "v": "Hiroshima\nMercure Tokyu Stay Hiroshima",
-      "href": "https://www.google.com/maps/search/?api=1&query=Mercure%20Tokyu%20Stay%20Hiroshima%20Hiroshima%20Japan"
+      "href": "https://www.google.com/maps/search/?api=1&query=Mercure%20Tokyu%20Stay%20Hiroshima%20Hiroshima%20Japan",
+      "img": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Atomic_Bomb_Dome_and_Motoyaso_River%2C_Hiroshima%2C_Northwest_view_20190417_1.jpg/960px-Atomic_Bomb_Dome_and_Motoyaso_River%2C_Hiroshima%2C_Northwest_view_20190417_1.jpg",
+       "w": 640,
+       "h": 411,
+       "page": "Hiroshima",
+       "file": "https://commons.wikimedia.org/wiki/File:Atomic_Bomb_Dome_and_Motoyaso_River,_Hiroshima,_Northwest_view_20190417_1.jpg",
+       "artist": "DXR",
+       "license": "CC BY-SA 4.0"
+      }
      },
      {
       "v": "Short Transit\nTram Line 1, 2, or 6"
@@ -687,7 +993,7 @@ window.SHEET_DATA = {
    "rows": [
     [
      {
-      "v": "⛩️ JAPAN 2027 · SIGHTSEEING GUIDE"
+      "v": "⛩️ SIGHTSEEING GUIDE"
      },
      {
       "v": ""
@@ -1455,13 +1761,13 @@ window.SHEET_DATA = {
       "v": "📍 Nagoya Castle & Palace",
       "href": "https://www.google.com/maps/search/?api=1&query=Nagoya%20Castle%20Honmaru%20Palace%20Nagoya%20Japan",
       "img": {
-       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Nagoya_Castle2026.jpg/960px-Nagoya_Castle2026.jpg",
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Burg_Nagoya_Mai_2026.jpg/960px-Burg_Nagoya_Mai_2026.jpg",
        "w": 640,
-       "h": 853,
+       "h": 480,
        "page": "Nagoya Castle",
-       "file": "https://commons.wikimedia.org/wiki/File:Nagoya_Castle2026.jpg",
-       "artist": "加茂川の民",
-       "license": "CC0"
+       "file": "https://commons.wikimedia.org/wiki/File:Burg_Nagoya_Mai_2026.jpg",
+       "artist": "Fckmarcsaar",
+       "license": "CC BY-SA 4.0"
       }
      },
      {
@@ -1575,7 +1881,7 @@ window.SHEET_DATA = {
    "rows": [
     [
      {
-      "v": "🍜 FOOD & SHOPPING GUIDE · JAPAN 2027"
+      "v": "🍜 FOOD & SHOPPING GUIDE"
      },
      {
       "v": ""
@@ -3029,13 +3335,13 @@ window.SHEET_DATA = {
       "v": "📍 [Vegetarian] Green Earth (Since 1991)",
       "href": "https://www.google.com/maps/search/?api=1&query=Green%20Earth%20Shinsaibashi%20Osaka%20Japan",
       "img": {
-       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Osaka-Namba_station.jpg/960px-Osaka-Namba_station.jpg",
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Namba_Station.JPG/960px-Namba_Station.JPG",
        "w": 640,
        "h": 480,
-       "page": "Ōsaka Namba Station",
-       "file": "https://commons.wikimedia.org/wiki/File:Osaka-Namba_station.jpg",
-       "artist": "Miyuki Meinaka",
-       "license": "CC BY-SA 4.0"
+       "page": "Namba",
+       "file": "https://commons.wikimedia.org/wiki/File:Namba_Station.JPG",
+       "artist": "Own work",
+       "license": "CC BY-SA 3.0"
       }
      },
      {
@@ -3053,13 +3359,13 @@ window.SHEET_DATA = {
       "v": "📍 [Vegetarian] Paprika Shokudo Vegan",
       "href": "https://www.google.com/maps/search/?api=1&query=Paprika%20Shokudo%20Vegan%20Shinmachi%20Osaka%20Japan",
       "img": {
-       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Osaka-Namba_station.jpg/960px-Osaka-Namba_station.jpg",
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Namba_Station.JPG/960px-Namba_Station.JPG",
        "w": 640,
        "h": 480,
-       "page": "Ōsaka Namba Station",
-       "file": "https://commons.wikimedia.org/wiki/File:Osaka-Namba_station.jpg",
-       "artist": "Miyuki Meinaka",
-       "license": "CC BY-SA 4.0"
+       "page": "Namba",
+       "file": "https://commons.wikimedia.org/wiki/File:Namba_Station.JPG",
+       "artist": "Own work",
+       "license": "CC BY-SA 3.0"
       }
      },
      {
@@ -3077,13 +3383,13 @@ window.SHEET_DATA = {
       "v": "📍 [Vegetarian] Musi Vege & OKO Okonomiyaki",
       "href": "https://www.google.com/maps/search/?api=1&query=Musi%20Vege%20Cafe%20Namba%20City%20OKO%20Okonomiyaki%20Osaka%20Japan",
       "img": {
-       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Osaka-Namba_station.jpg/960px-Osaka-Namba_station.jpg",
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Namba_Station.JPG/960px-Namba_Station.JPG",
        "w": 640,
        "h": 480,
-       "page": "Ōsaka Namba Station",
-       "file": "https://commons.wikimedia.org/wiki/File:Osaka-Namba_station.jpg",
-       "artist": "Miyuki Meinaka",
-       "license": "CC BY-SA 4.0"
+       "page": "Namba",
+       "file": "https://commons.wikimedia.org/wiki/File:Namba_Station.JPG",
+       "artist": "Own work",
+       "license": "CC BY-SA 3.0"
       }
      },
      {
@@ -3101,13 +3407,13 @@ window.SHEET_DATA = {
       "v": "📍 [Coffee] Lilo Coffee Roasters",
       "href": "https://www.google.com/maps/search/?api=1&query=Lilo%20Coffee%20Roasters%20Amerikamura%20Osaka%20Japan",
       "img": {
-       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Osaka-Namba_station.jpg/960px-Osaka-Namba_station.jpg",
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Namba_Station.JPG/960px-Namba_Station.JPG",
        "w": 640,
        "h": 480,
-       "page": "Ōsaka Namba Station",
-       "file": "https://commons.wikimedia.org/wiki/File:Osaka-Namba_station.jpg",
-       "artist": "Miyuki Meinaka",
-       "license": "CC BY-SA 4.0"
+       "page": "Namba",
+       "file": "https://commons.wikimedia.org/wiki/File:Namba_Station.JPG",
+       "artist": "Own work",
+       "license": "CC BY-SA 3.0"
       }
      },
      {
@@ -3125,13 +3431,13 @@ window.SHEET_DATA = {
       "v": "📍 [Coffee] Mel Coffee & % Arabica",
       "href": "https://www.google.com/maps/search/?api=1&query=Mel%20Coffee%20Roasters%20Arabica%20Osaka%20Shinsaibashi%20Japan",
       "img": {
-       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Osaka-Namba_station.jpg/960px-Osaka-Namba_station.jpg",
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Namba_Station.JPG/960px-Namba_Station.JPG",
        "w": 640,
        "h": 480,
-       "page": "Ōsaka Namba Station",
-       "file": "https://commons.wikimedia.org/wiki/File:Osaka-Namba_station.jpg",
-       "artist": "Miyuki Meinaka",
-       "license": "CC BY-SA 4.0"
+       "page": "Namba",
+       "file": "https://commons.wikimedia.org/wiki/File:Namba_Station.JPG",
+       "artist": "Own work",
+       "license": "CC BY-SA 3.0"
       }
      },
      {
@@ -3149,13 +3455,13 @@ window.SHEET_DATA = {
       "v": "📍 [Shopping] MUJI Namba & Shinsaibashi",
       "href": "https://www.google.com/maps/search/?api=1&query=MUJI%20Namba%20Parks%20Shinsaibashi%20Osaka%20Japan",
       "img": {
-       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Osaka-Namba_station.jpg/960px-Osaka-Namba_station.jpg",
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Namba_Station.JPG/960px-Namba_Station.JPG",
        "w": 640,
        "h": 480,
-       "page": "Ōsaka Namba Station",
-       "file": "https://commons.wikimedia.org/wiki/File:Osaka-Namba_station.jpg",
-       "artist": "Miyuki Meinaka",
-       "license": "CC BY-SA 4.0"
+       "page": "Namba",
+       "file": "https://commons.wikimedia.org/wiki/File:Namba_Station.JPG",
+       "artist": "Own work",
+       "license": "CC BY-SA 3.0"
       }
      },
      {
@@ -3173,13 +3479,13 @@ window.SHEET_DATA = {
       "v": "📍 [Shopping] UNIQLO Flagship & Gap",
       "href": "https://www.google.com/maps/search/?api=1&query=UNIQLO%20Shinsaibashi%20Global%20Flagship%20Gap%20Osaka%20Japan",
       "img": {
-       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Osaka-Namba_station.jpg/960px-Osaka-Namba_station.jpg",
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Namba_Station.JPG/960px-Namba_Station.JPG",
        "w": 640,
        "h": 480,
-       "page": "Ōsaka Namba Station",
-       "file": "https://commons.wikimedia.org/wiki/File:Osaka-Namba_station.jpg",
-       "artist": "Miyuki Meinaka",
-       "license": "CC BY-SA 4.0"
+       "page": "Namba",
+       "file": "https://commons.wikimedia.org/wiki/File:Namba_Station.JPG",
+       "artist": "Own work",
+       "license": "CC BY-SA 3.0"
       }
      },
      {
@@ -3197,13 +3503,13 @@ window.SHEET_DATA = {
       "v": "📍 [Shopping] Orange Street (Horie) & Selects",
       "href": "https://www.google.com/maps/search/?api=1&query=Orange%20Street%20Horie%20Amerikamura%20Namba%20Parks%20Beams%20Osaka%20Japan",
       "img": {
-       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Osaka-Namba_station.jpg/960px-Osaka-Namba_station.jpg",
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Namba_Station.JPG/960px-Namba_Station.JPG",
        "w": 640,
        "h": 480,
-       "page": "Ōsaka Namba Station",
-       "file": "https://commons.wikimedia.org/wiki/File:Osaka-Namba_station.jpg",
-       "artist": "Miyuki Meinaka",
-       "license": "CC BY-SA 4.0"
+       "page": "Namba",
+       "file": "https://commons.wikimedia.org/wiki/File:Namba_Station.JPG",
+       "artist": "Own work",
+       "license": "CC BY-SA 3.0"
       }
      },
      {

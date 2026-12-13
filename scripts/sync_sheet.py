@@ -21,10 +21,11 @@ from pathlib import Path
 
 SHEET_ID = "13_P8v-LiDDW74Y5mmXi3wHgAF-IKHA7rkPqMQJixJGk"
 # (display name, gid, name inside the XLSX workbook, photo mode). Hidden tabs are skipped on purpose.
-# Photo mode: "sight" = search each entry's own name, "area" = search the row's district/city.
+# Photo mode: "sight" = search each entry's own name, "area" = search the row's district/city,
+# "trip" = destination city per day / city highlights, "route" = hotel district.
 TABS = [
-    ("Trip", "531500236", "TRIP", None),
-    ("Route", "47034765", "Route", None),
+    ("Trip", "531500236", "TRIP", "trip"),
+    ("Route", "47034765", "Route", "route"),
     ("See", "1528842719", "See", "sight"),
     ("Food & Shop", "55862419", "Foodn Buy", "area"),
     ("Budget", "37672109", "€", None),
@@ -175,8 +176,7 @@ def find_image(query: str, must_share: frozenset = frozenset()) -> dict | None:
 def photo_for(mode: str, row: list[str]) -> dict | None:
     first = row[0].split("\n")[0]
     if mode == "area":
-        district = re.search(r"\(([^)]+)\)", first)
-        return find_image(f"{district.group(1)} {first.split(' (')[0]}" if district else first)
+        return area_image(first)
     if mode != "sight":
         return None
     city = re.sub(r"^Stop\s+\d+\s*·\s*", "", first)
@@ -195,9 +195,37 @@ def photo_for(mode: str, row: list[str]) -> dict | None:
     return find_image(city)
 
 
-def is_entry_row(row: list[dict]) -> bool:
-    # Data rows on photo tabs: a stop/city label plus a linked place in the second column.
-    return len(row) > 1 and bool(row[0]["v"]) and "href" in row[1]
+def area_image(label: str) -> dict | None:
+    """"Tokyo (Shibuya)" -> photo of Shibuya, Tokyo; plain "Kyoto" -> photo of Kyoto."""
+    district = re.search(r"\(([^)]+)\)", label)
+    return find_image(f"{district.group(1)} {label.split(' (')[0]}" if district else label)
+
+
+PLACE_ALIASES = {"VIE": "Vienna"}
+
+
+def photo_target(mode: str, row: list[dict], raw: list[str]) -> tuple[int, dict | None] | None:
+    """(column to attach the photo to, photo) for a data row, or None if the row gets no photo."""
+    if mode in ("sight", "area"):
+        if not (len(row) > 1 and raw[0] and "href" in row[1]):
+            return None
+        return 1, (photo_for(mode, raw))
+    first_lines = raw[0].split("\n") if raw and raw[0] else []
+    if mode == "trip":
+        # Daily schedule rows: "2027-02-07\nTokyo 🚆 Yokohama" -> destination city.
+        if len(first_lines) > 1 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", first_lines[0]):
+            dest = re.split(r"\s*(?:🚆|✈️?)\s*", first_lines[1])[-1]
+            dest = re.sub(r"\s*\(.*\)", "", dest).strip()
+            return 0, find_image(PLACE_ALIASES.get(dest, dest))
+        # City highlights rows: "Kyoto" | "~1.43M" | ...
+        if len(first_lines) == 1 and len(raw) > 1 and raw[1].startswith("~"):
+            return 0, find_image(first_lines[0])
+        return None
+    if mode == "route":
+        # Hotel rows: "Tokyo (Shibuya)\nAPA Hotel ..." with the hotel linked.
+        if len(first_lines) > 1 and "href" in row[0]:
+            return 0, area_image(first_lines[0])
+    return None
 
 
 def main() -> int:
@@ -215,9 +243,9 @@ def main() -> int:
         photos = 0
         if photo_mode:
             for row, raw in zip(cells, rows):
-                image = photo_for(photo_mode, raw) if is_entry_row(row) else None
-                if image:
-                    row[1]["img"] = image
+                target = photo_target(photo_mode, row, raw)
+                if target and target[1]:
+                    row[target[0]]["img"] = target[1]
                     photos += 1
         tabs.append({"title": title, "gid": gid, "rows": cells})
         print(f"{title}: {len(rows)} rows, {len(sheet_links)} links, {photos} photos")

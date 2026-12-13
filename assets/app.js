@@ -201,8 +201,9 @@
     const tbl = el("table", { class: "data-table" }, [
       el("thead", {}, el("tr", {}, block.headers.map((h) => el("th", { scope: "col", text: h })))),
       el("tbody", {}, block.rows.map((row) =>
-        el("tr", {}, row.slice(0, cols).map((cell, idx) =>
-          el(idx === 0 ? "th" : "td", { scope: idx === 0 ? "row" : null, "data-label": block.headers[idx] || "" }, renderCell(cell, { bars: hasPct })))))),
+        el("tr", { class: row[0].img ? "has-photo" : null }, row.slice(0, cols).map((cell, idx) =>
+          el(idx === 0 ? "th" : "td", { scope: idx === 0 ? "row" : null, "data-label": block.headers[idx] || "" },
+            idx === 0 && cell.img ? el("div", { class: "row-head" }, [renderPhoto(cell.img, 0), renderCell(cell)]) : renderCell(cell, { bars: hasPct })))))),
       block.total && el("tfoot", {}, el("tr", {}, block.total.slice(0, cols).map((cell, idx) =>
         el(idx === 0 ? "th" : "td", { scope: idx === 0 ? "row" : null, "data-label": block.headers[idx] || "" }, renderCell(cell))))),
     ]);
