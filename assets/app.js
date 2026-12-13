@@ -22,6 +22,7 @@
   const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
   const PERCENT = /^(\d+(?:\.\d+)?)%$/;
   const dateFmt = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  const CONFIG = window.JAPAN27_CONFIG || {};
 
   /* ---------- helpers ---------- */
 
@@ -168,6 +169,86 @@
     return frag;
   }
 
+  /* ---------- Google Maps place photos ---------- */
+
+  // Photos are fetched in the visitor's browser (Google's terms don't allow storing them),
+  // only for cards scrolled into view, a few at a time, and cached for the session.
+  const googlePhotos = (() => {
+    const key = CONFIG.googleMapsKey;
+    const MAX_PARALLEL = 3;
+    const queue = [];
+    let active = 0;
+    let warned = false;
+
+    async function lookup(query) {
+      const cacheKey = `gphoto:${query}`;
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached) return JSON.parse(cached);
+      const resp = await fetch("https://places.googleapis.com/v1/places:searchText", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Goog-Api-Key": key, "X-Goog-FieldMask": "places.photos" },
+        body: JSON.stringify({ textQuery: query, maxResultCount: 1, languageCode: "en" }),
+      });
+      if (!resp.ok) throw new Error(`Places search failed: HTTP ${resp.status}`);
+      const photo = (await resp.json()).places?.[0]?.photos?.[0];
+      const author = photo?.authorAttributions?.[0] || {};
+      const result = photo ? { name: photo.name, author: author.displayName || "", authorUri: author.uri || "" } : null;
+      sessionStorage.setItem(cacheKey, JSON.stringify(result));
+      return result;
+    }
+
+    function apply(card, photo) {
+      const src = `https://places.googleapis.com/v1/${photo.name}/media?maxWidthPx=640&key=${encodeURIComponent(key)}`;
+      const probe = new Image();
+      probe.onload = () => {
+        // Swap only once the Google photo has loaded, so the Wikimedia photo stays on failure.
+        let figure = card.querySelector(".card__photo");
+        if (!figure) {
+          figure = el("figure", { class: "card__photo" });
+          card.prepend(figure);
+          card.classList.add("card--photo");
+        }
+        const credit = `📷 ${photo.author ? `${photo.author} · ` : ""}Google Maps`;
+        figure.replaceChildren(
+          el("img", { src, alt: card.dataset.gquery, width: probe.naturalWidth, height: probe.naturalHeight, decoding: "async" }),
+          el("figcaption", {}, photo.authorUri
+            ? el("a", { href: photo.authorUri, target: "_blank", rel: "noopener", text: credit })
+            : credit),
+        );
+      };
+      probe.src = src;
+    }
+
+    function pump() {
+      while (active < MAX_PARALLEL && queue.length) {
+        const card = queue.shift();
+        active++;
+        lookup(card.dataset.gquery)
+          .then((photo) => { if (photo) apply(card, photo); })
+          .catch((err) => {
+            if (!warned) { console.warn("Google Maps photos unavailable:", err.message); warned = true; }
+          })
+          .finally(() => { active--; pump(); });
+      }
+    }
+
+    const observer = key && "IntersectionObserver" in window
+      ? new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          queue.push(entry.target);
+        }
+        pump();
+      }, { rootMargin: "300px 0px" })
+      : null;
+
+    return (root) => {
+      if (!observer) return;
+      root.querySelectorAll(".card[data-gquery]").forEach((card) => observer.observe(card));
+    };
+  })();
+
   /* ---------- block rendering ---------- */
 
   function renderPhoto(img, groupIdx) {
@@ -289,7 +370,12 @@
         el("div", { class: "cards" }, g.rows.map((row) => {
           const cat = row.map(cellCategory).find(Boolean) || "";
           const rest = row.slice(2, block.headers.length);
-          return el("article", { class: `card${cat ? ` card--${slug(cat)}` : ""}${row[1].img ? " card--photo" : ""}`, "data-cat": cat, "data-search": row.map((c) => c.v).join(" ").toLowerCase() }, [
+          return el("article", {
+            class: `card${cat ? ` card--${slug(cat)}` : ""}${row[1].img ? " card--photo" : ""}`,
+            "data-cat": cat, "data-search": row.map((c) => c.v).join(" ").toLowerCase(),
+            "data-gquery": (CONFIG.googlePhotoTabs || []).includes(tabSlug)
+              ? `${row[1].v.split("\n")[0].replace(/^📍\s*/, "").replace(CATEGORY, "")} ${name}` : null,
+          }, [
             renderPhoto(row[1].img, idx),
             el("div", { class: "card__head" }, renderCell(row[1])),
             el("dl", { class: "card__body" }, rest.flatMap((cell, j) => cell.v ? [
@@ -325,6 +411,7 @@
         panel.append(isGrouped(block) ? renderGroupedTable(block, tabSlug) : renderPlainTable(block));
       }
     }
+    googlePhotos(panel);
     return panel;
   }
 

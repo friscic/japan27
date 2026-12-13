@@ -1,0 +1,55 @@
+# Deploys the static site to GitHub Pages. The Google Maps browser key is injected from the
+# GOOGLE_MAPS_KEY repository secret so it never lands in git history. It is still visible to
+# visitors in assets/config.js, so restrict it to Places API (New) and this site's referrer.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [feat/trip-site, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Inject Google Maps key
+        env:
+          GOOGLE_MAPS_KEY: ${{ secrets.GOOGLE_MAPS_KEY }}
+        run: |
+          if [ -z "$GOOGLE_MAPS_KEY" ]; then
+            echo "::warning::GOOGLE_MAPS_KEY secret not set; Google Maps photos will be disabled."
+            exit 0
+          fi
+          # Keys are [A-Za-z0-9_-]; reject anything else rather than risk breaking the JS.
+          if ! printf '%s' "$GOOGLE_MAPS_KEY" | grep -Eq '^[A-Za-z0-9_-]+$'; then
+            echo "::error::GOOGLE_MAPS_KEY has unexpected characters."
+            exit 1
+          fi
+          sed -i "s|googleMapsKey: \"\"|googleMapsKey: \"$GOOGLE_MAPS_KEY\"|" assets/config.js
+          grep -q 'googleMapsKey: ""' assets/config.js && { echo "::error::Key injection failed."; exit 1; } || true
+
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r index.html .nojekyll assets data _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
